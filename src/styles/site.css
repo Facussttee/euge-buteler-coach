@@ -159,6 +159,7 @@ section[id] { scroll-margin-top: 1rem; }
 }
 .mentoring-intro .section-intro:first-child { margin-top: 0; }
 .mentoring-intro .section-intro + .section-intro { margin-top: 0.9rem; }
+.mentoring-offer { margin-top: clamp(1.75rem, 4vw, 3rem); }
 .scenarios {
   padding: 0;
   margin: 1.5rem 0 0;

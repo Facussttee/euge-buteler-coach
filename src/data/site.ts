@@ -21,9 +21,14 @@ export const site = {
   },
   contactLabel: 'Escribime por Instagram',
   bio: [
-    'Soy coach, licenciada en Relaciones Públicas e Institucionales y mamá de dos. Me crié entre la ciencia y la espiritualidad. Mi papá era pediatra y mi mamá practicaba medicina china y registros akáshicos. Algunas experiencias personales me llevaron a preguntarme qué me pasaba y a empezar mi propia búsqueda.',
-    'Tengo más de 20 años de experiencia en comunicación, prensa, eventos empresariales y posicionamiento. También me formé en coaching ontológico y sistémico, mindfulness, inteligencia emocional, meditación y Diseño Humano.',
-    'Se me da bien ver los talentos y el potencial de las personas. Hoy te acompaño a reconocerlos en vos y a darles lugar en tus decisiones.',
+    'Soy Euge Buteler, Mentora de Alineación e Identidad.',
+    'Me crié entre dos mundos: mi papá médico pediatra y mi mamá super espiritual, practicante de medicina china y registros akáshicos. Desde chica conviví con la ciencia, la biología y lo espiritual.',
+    'Soy mamá de dos y durante más de 20 años trabajé en el mundo corporativo liderando áreas de comunicación, prensa, eventos empresariales, equipos y proyectos de alta exigencia. Conozco desde adentro lo que se siente trabajar de lo que te gusta pero tener la cabeza encendida todo el día, sostener responsabilidades grandes y cumplir con todo mientras por dentro el cuerpo pide una pausa.',
+    'Siempre sentí que la vida no era solo cumplir un guion —estudiar, casarse, la casa, los hijos, el perro—, sino que había algo más: ir hacia adentro, conocerme, aceptarme y expandirme. Experiencias de salud y emocionales —pérdidas, diagnósticos, vínculos y síntomas— me empujaron a esa búsqueda profunda. Ahí entendí que mi vida no era algo pasivo que simplemente me pasaba: que yo podía crearla, y que el campo emocional es el tablero de juego.',
+    'En ese camino descubrí mi don: ver con claridad el potencial, los dones y los talentos de las personas —y exactamente dónde se están bloqueando. Mi especialidad es la espiritualidad práctica: unir la biología y la regulación del sistema nervioso con el mundo interno.',
+    'Me formé como Coach Sistémica (Metasystemic, Francia), Coach Organizacional y Ontológica (avalada por ICF, FICOP y AACOP), Diplomada en Liderazgo Coach e Inteligencia Emocional (Universidad Siglo 21), e integro mindfulness, meditación, trabajo sobre la frecuencia, Diseño Humano y Gene Keys.',
+    'No te acompaño desde la teoría: te acompaño a recuperar tu autoridad interna y tu poder, y a bajar toda esa capacidad que ya tenés a un sistema nervioso en calma, con la certeza de que la vida juega a tu favor.',
+    'Trabajar de lo que te gusta, tener una vida linda, divertirte en el proceso y disfrutar de tus logros es posible para vos también. Cuando estés lista/o, te veo en mi mundo. 🙂',
   ],
   scenarios: [
     {

@@ -20,6 +20,19 @@ test('muestra la oferta y la navegación sin JavaScript', async ({ browser }) =>
     await expect(page).toHaveURL(new RegExp('#' + id + '$'))
     await expect(page.locator('#' + id)).toBeVisible()
   }
+  const offer = page.getByRole('region', { name: 'Qué incluye · 3 o 6 meses', exact: true })
+  await expect(offer.getByRole('heading', { level: 3, name: 'Qué incluye · 3 o 6 meses', exact: true })).toBeVisible()
+  await expect(offer.getByText('1 sesión 1:1 por mes', { exact: true })).toBeVisible()
+  await expect(offer.getByText('1 encuentro grupal cada 15 días', { exact: true })).toBeVisible()
+  await expect(offer.getByText('3 meses · USD 1.200', { exact: true })).toBeVisible()
+  await expect(offer.getByText('6 meses · USD 2.000', { exact: true })).toBeVisible()
+  const sixMonthPlan = offer.getByRole('listitem').filter({ hasText: '6 meses · USD 2.000' })
+  await expect(sixMonthPlan.getByText('La opción más completa y conveniente', { exact: true })).toBeVisible()
+  const about = page.locator('#sobre-euge')
+  await expect(about.getByRole('heading', { level: 2, name: '¿Quién soy?', exact: true })).toBeVisible()
+  const biography = about.locator('p')
+  await expect(biography).toHaveCount(8)
+  await expect(biography.first()).toHaveText('Soy Euge Buteler, Mentora de Alineación e Identidad.')
   for (const section of [page.locator('.hero'), page.locator('#contacto')]) {
     await expect(section.getByRole('link', { name: 'Escribime por Instagram' }))
       .toHaveAttribute('href', 'https://www.instagram.com/eugebuteler.coach/')
@@ -84,7 +97,7 @@ test('muestra una foto, la trayectoria y tres testimonios en texto', async ({ pa
   const portrait = page.getByRole('img', { name: /Retrato de Euge Buteler/ })
   await expect(portrait).toBeVisible()
   await expect.poll(() => portrait.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0)
-  await expect(page.locator('#sobre-euge')).toContainText('más de 20 años de experiencia')
+  await expect(page.locator('#sobre-euge')).toContainText('más de 20 años trabajé en el mundo corporativo')
   await expect(page.locator('#mentoria')).toContainText('fortalecer tu liderazgo')
   await expect(page.locator('#testimonios blockquote')).toHaveCount(3)
 })
@@ -217,7 +230,7 @@ for (const width of [320, 360, 390, 768, 1440]) {
   })
 }
 
-test('el texto al 200% conserva el ancho y el acceso a Instagram en móvil', async ({ page }) => {
+test('el texto al 200% conserva el ancho, los precios, la bio y el acceso a Instagram en móvil', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/')
   await page.addStyleTag({ content: ':root { font-size: 200%; }' })
@@ -225,6 +238,15 @@ test('el texto al 200% conserva el ancho y el acceso a Instagram en móvil', asy
   const message = page.locator('.hero').getByRole('link', { name: 'Escribime por Instagram' })
   await message.scrollIntoViewIfNeeded()
   await expect(message).toBeInViewport({ ratio: 1 })
+  const offer = page.getByRole('region', { name: 'Qué incluye · 3 o 6 meses', exact: true })
+  for (const plan of ['3 meses · USD 1.200', '6 meses · USD 2.000']) {
+    const price = offer.getByText(plan, { exact: true })
+    await price.scrollIntoViewIfNeeded()
+    await expect(price).toBeInViewport({ ratio: 1 })
+  }
+  const aboutTitle = page.locator('#sobre-euge').getByRole('heading', { level: 2, name: '¿Quién soy?', exact: true })
+  await aboutTitle.scrollIntoViewIfNeeded()
+  await expect(aboutTitle).toBeInViewport({ ratio: 1 })
 })
 
 test('muestra estado en curso e impide envíos duplicados mientras espera la respuesta del sitio', async ({ page }) => {
